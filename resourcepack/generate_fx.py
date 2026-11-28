@@ -27,7 +27,7 @@ PACK = os.path.join(HERE, "pack")
 CUSTOM = os.path.join(HERE, "custom", "fx")
 NS = "bowrounds"
 
-WHITE = (255, 255, 255, 255)
+WHITE = (0xF5, 0xF5, 0xF0, 255)  # 真っ白は使わない（背景やキャラと混ざって見づらくなる）
 MINT = (0x2F, 0xE0, 0xA8, 255)
 MINT_D = (0x12, 0x7A, 0x5E, 255)
 BLUE = (0x3D, 0x8B, 0xFF, 255)
@@ -205,8 +205,8 @@ def hit_frames():
 
 
 def impact_frames():
-    # 白黒で描いて、ゲーム内で撃った人の色に染める
-    return [burst(i, IMPACT_FRAMES, [WHITE, GRAY, GRAY_D], size=16, spikes=4, ring=False, core_size=2.4)
+    # 白黒で描いて、ゲーム内で撃った人の色に染める。プレイヤーへのヒットより目立たないよう暗めにする
+    return [burst(i, IMPACT_FRAMES, [GRAY, GRAY_D, (0x34, 0x34, 0x3C, 255)], size=16, spikes=4, ring=False, core_size=2.4)
             for i in range(IMPACT_FRAMES)]
 
 

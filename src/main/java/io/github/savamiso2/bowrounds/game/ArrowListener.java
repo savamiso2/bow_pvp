@@ -130,7 +130,7 @@ public final class ArrowListener implements Listener {
             if (shooter.isEmpty()) {
                 continue;
             }
-            Fx.trail(arrow, shooter.get().id(), shooter.get().stats());
+            ArrowFx.trail(arrow, shooter.get().id(), shooter.get().stats());
             double homing = shooter.get().stats().homing;
             if (homing > 0) {
                 steer(arrow, shooter.get(), homing);
@@ -317,7 +317,7 @@ public final class ArrowListener implements Listener {
         event.setDamage(damage);
         target.lastDamager = shooter.id();
         Fx.hit(plugin, victim, shooter.player(), damage);
-        ArrowFx.hit(plugin, arrow.getLocation());
+        ArrowFx.hit(plugin, arrow.getLocation(), shooter.player());
 
         if (stats.poisonTicks > 0) {
             Game.poison(victim, stats.poisonTicks);
