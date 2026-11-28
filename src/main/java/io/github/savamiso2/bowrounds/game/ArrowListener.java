@@ -83,6 +83,7 @@ public final class ArrowListener implements Listener {
                 Arrow extra = shooter.launchProjectile(Arrow.class, extraVelocity);
                 setup(extra, shooter.getUniqueId(), force, stats, stats.bounces, stats.split, extraVelocity);
             }
+            ArrowFx.shoot(shooter);
             Bukkit.getScheduler().runTask(plugin, () -> game.afterShot(gp));
         });
     }
@@ -249,6 +250,7 @@ public final class ArrowListener implements Listener {
         }
 
         if (event.getHitBlock() != null && event.getHitBlockFace() != null) {
+            ArrowFx.impact(plugin, location, event.getHitBlockFace(), Fx.playerColor(shooter.id()));
             int bounces = arrow.getPersistentDataContainer().getOrDefault(bouncesKey, PersistentDataType.INTEGER, 0);
             if (bounces > 0) {
                 bounce(arrow, shooter, event.getHitBlockFace().getDirection(), bounces - 1);
@@ -315,6 +317,7 @@ public final class ArrowListener implements Listener {
         event.setDamage(damage);
         target.lastDamager = shooter.id();
         Fx.hit(plugin, victim, shooter.player(), damage);
+        ArrowFx.hit(plugin, arrow.getLocation());
 
         if (stats.poisonTicks > 0) {
             Game.poison(victim, stats.poisonTicks);

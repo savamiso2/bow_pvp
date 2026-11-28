@@ -90,7 +90,7 @@ final class Fx {
         Bukkit.getScheduler().runTaskLater(plugin, text::remove, 16L);
         victim.getWorld().spawnParticle(Particle.DAMAGE_INDICATOR, victim.getLocation().add(0, 1, 0), 4, 0.3, 0.4, 0.3, 0.1);
         if (shooter != null) {
-            shooter.playSound(shooter.getLocation(), Sound.ENTITY_ARROW_HIT_PLAYER, 0.8f, 1.3f);
+            ArrowFx.hitSound(shooter);
         }
     }
 
