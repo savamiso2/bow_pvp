@@ -9,7 +9,7 @@
   pack/assets/bowrounds/sounds.json + sounds/fx/*.ogg          効果音（8bit風に合成）
   fx-preview.png                                               拡大プレビュー
 
-色は黒・白とテーマの3色（ミント・ブルー・ピンク）だけ。中間はディザ（網点）で表す。
+色は design-pillars.md のパレット8色だけ。中間はディザ（網点）で表す。
 custom/fx/<フォルダ名>_<ファイル名>.png（例: fx_hit_0.png, projectiles_arrow.png）があれば、そのスプライトは描かずにその画像を使う。
 """
 import json
@@ -27,16 +27,17 @@ PACK = os.path.join(HERE, "pack")
 CUSTOM = os.path.join(HERE, "custom", "fx")
 NS = "bowrounds"
 
-WHITE = (0xF5, 0xF5, 0xF0, 255)  # 真っ白は使わない（背景やキャラと混ざって見づらくなる）
+# パレット（design-pillars.md の8色）。真っ白・真っ黒は使わない
+INK = (0x14, 0x12, 0x1C, 255)
+SHADOW = (0x3B, 0x3A, 0x4A, 255)
+MID = (0x8A, 0x8A, 0x9A, 255)
+WHITE = (0xF4, 0xF1, 0xE6, 255)  # 紙
 MINT = (0x2F, 0xE0, 0xA8, 255)
-MINT_D = (0x12, 0x7A, 0x5E, 255)
 BLUE = (0x3D, 0x8B, 0xFF, 255)
-BLUE_D = (0x1C, 0x3F, 0x8C, 255)
 PINK = (0xFF, 0x2E, 0x7E, 255)
-PINK_D = (0x7A, 0x10, 0x40, 255)
-BLACK = (0x0B, 0x0B, 0x12, 255)
-GRAY = (0xB4, 0xB4, 0xC0, 255)
-GRAY_D = (0x5A, 0x5A, 0x66, 255)
+ALERT = (0xFF, 0xD2, 0x3D, 255)  # ヒット・ダメージ・警告
+GRAY = MID
+GRAY_D = SHADOW
 CLEAR = (0, 0, 0, 0)
 
 # 4x4 のベイヤー行列（ディザの閾値）
@@ -72,9 +73,10 @@ def from_grid(rows, palette, size):
 
 # ---------------------------------------------------------------- 矢
 
+# 矢は色を持たない（誰の矢かは軌跡の色で分かる）。紙色と灰色だけで形を作る
 ARROW_PALETTE = {
-    "F": PINK, "f": PINK_D, "W": WHITE, "S": WHITE, "s": GRAY, "k": BLUE,
-    "H": MINT, "h": MINT_D,
+    "F": WHITE, "f": MID, "W": WHITE, "S": WHITE, "s": MID, "k": SHADOW,
+    "H": WHITE, "h": MID,
 }
 
 
@@ -201,12 +203,12 @@ IMPACT_FRAMES = 4
 
 
 def hit_frames():
-    return [burst(i, HIT_FRAMES, [WHITE, PINK, PINK_D]) for i in range(HIT_FRAMES)]
+    return [burst(i, HIT_FRAMES, [WHITE, ALERT, SHADOW]) for i in range(HIT_FRAMES)]
 
 
 def impact_frames():
     # 白黒で描いて、ゲーム内で撃った人の色に染める。プレイヤーへのヒットより目立たないよう暗めにする
-    return [burst(i, IMPACT_FRAMES, [GRAY, GRAY_D, (0x34, 0x34, 0x3C, 255)], size=16, spikes=4, ring=False, core_size=2.4)
+    return [burst(i, IMPACT_FRAMES, [WHITE, MID, SHADOW], size=16, spikes=4, ring=False, core_size=2.4)
             for i in range(IMPACT_FRAMES)]
 
 

@@ -73,7 +73,7 @@ gradle build
 
 パックは GitHub の最新リリース（`BowRounds-pack.zip`）から自動で配られるので、サーバー側の設定は不要です。`config.yml` の `resource-pack` で無効化や必須化（断ったら入れない）ができます。絵柄は `python3 resourcepack/generate.py` で作り直せます。自分で描いたカードは `resourcepack/custom/<カード名>.png` に置くと、そのカードだけ差し替わります。
 
-同じパックで、矢の見た目もドット絵になります（[一覧](resourcepack/fx-preview.png)）。飛んでいる矢とアイテムの矢、撃った人の色の軌跡の粒、相手に当たったときのピンクの火花、壁や床に刺さったときの火花、撃つ・当たる・刺さるの8bit風の効果音です。絵と音は `python3 resourcepack/generate_fx.py` で作り直せます。自分で描いた絵は `resourcepack/custom/fx/` に置くと差し替わります（ファイル名はスクリプトの先頭に書いてあります）。パックを断った人にはこれまでどおりの見た目と音になります。
+同じパックで、矢の見た目もドット絵になります（[一覧](resourcepack/fx-preview.png)）。飛んでいる矢とアイテムの矢、撃った人の色の軌跡の粒、相手に当たったときのイエローの火花、壁や床に刺さったときの火花、撃つ・当たる・刺さるの8bit風の効果音です。絵と音は `python3 resourcepack/generate_fx.py` で作り直せます。自分で描いた絵は `resourcepack/custom/fx/` に置くと差し替わります（ファイル名はスクリプトの先頭に書いてあります）。パックを断った人にはこれまでどおりの見た目と音になります。
 
 ## カード選択
 

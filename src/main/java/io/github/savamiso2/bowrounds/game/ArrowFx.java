@@ -83,7 +83,7 @@ final class ArrowFx {
 
     // ---- 相手に当たったとき ----
 
-    /** 当たった場所にピンクの火花を出す。当てた本人には大きく、ほかの人には小さく。 */
+    /** 当たった場所にイエローの火花を出す。当てた本人には大きく、ほかの人には小さく。 */
     static void hit(BowRounds plugin, Location at, Player shooter) {
         animate(plugin, at, "hit_", HIT_FRAMES, 1.3f, null, p -> p.equals(shooter));
         animate(plugin, at, "hit_", HIT_FRAMES, 0.75f, null, p -> !p.equals(shooter));
