@@ -2,7 +2,6 @@ package io.github.savamiso2.bowrounds.game;
 
 import io.github.savamiso2.bowrounds.BowRounds;
 import io.github.savamiso2.bowrounds.card.Card;
-import io.github.savamiso2.bowrounds.card.PlayerStats;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.DeathProtection;
 import java.time.Duration;
@@ -18,7 +17,6 @@ import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.World;
-import org.bukkit.entity.AbstractArrow;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.Firework;
 import org.bukkit.entity.Player;
@@ -43,22 +41,6 @@ final class Fx {
     }
 
     // ---- 矢 ----
-
-    /** 矢の軌跡。カードの効果ごとに色・粒子を変える。毎tick呼ばれる。 */
-    static void trail(AbstractArrow arrow, UUID shooter, PlayerStats stats) {
-        Location at = arrow.getLocation();
-        World world = at.getWorld();
-        if (stats.explosionPower > 0) {
-            world.spawnParticle(Particle.FLAME, at, 1, 0, 0, 0, 0.005);
-        } else if (stats.homing > 0) {
-            world.spawnParticle(Particle.END_ROD, at, 1, 0, 0, 0, 0);
-        } else if (stats.poisonTicks > 0) {
-            world.spawnParticle(Particle.DUST, at, 1, 0, 0, 0, 0,
-                    new Particle.DustOptions(Color.fromRGB(90, 200, 60), 1.1f));
-        } else {
-            world.spawnParticle(Particle.DUST, at, 1, 0, 0, 0, 0, new Particle.DustOptions(playerColor(shooter), 0.9f));
-        }
-    }
 
     /** プレイヤーごとの固定色（矢の軌跡で誰の矢か分かるように）。 */
     static Color playerColor(UUID id) {
@@ -90,7 +72,7 @@ final class Fx {
         Bukkit.getScheduler().runTaskLater(plugin, text::remove, 16L);
         victim.getWorld().spawnParticle(Particle.DAMAGE_INDICATOR, victim.getLocation().add(0, 1, 0), 4, 0.3, 0.4, 0.3, 0.1);
         if (shooter != null) {
-            shooter.playSound(shooter.getLocation(), Sound.ENTITY_ARROW_HIT_PLAYER, 0.8f, 1.3f);
+            ArrowFx.hitSound(shooter);
         }
     }
 

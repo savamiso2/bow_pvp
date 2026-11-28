@@ -93,7 +93,7 @@ public final class CardArt implements Listener {
         player.sendResourcePacks(ResourcePackRequest.resourcePackRequest()
                 .packs(info)
                 .required(required)
-                .prompt(Fx.mm("<gold>カードの絵柄を表示するリソースパックです")));
+                .prompt(Fx.mm("<gold>カードの絵柄と矢の演出を表示するリソースパックです")));
     }
 
     @EventHandler

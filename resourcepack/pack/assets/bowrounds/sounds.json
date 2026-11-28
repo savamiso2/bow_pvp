@@ -1,0 +1,20 @@
+{
+  "fx.hit": {
+    "sounds": [
+      "bowrounds:fx/hit"
+    ],
+    "subtitle": "subtitles.bowrounds.fx.hit"
+  },
+  "fx.impact": {
+    "sounds": [
+      "bowrounds:fx/impact"
+    ],
+    "subtitle": "subtitles.bowrounds.fx.impact"
+  },
+  "fx.shoot": {
+    "sounds": [
+      "bowrounds:fx/shoot"
+    ],
+    "subtitle": "subtitles.bowrounds.fx.shoot"
+  }
+}
